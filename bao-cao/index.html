@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Danh sách báo cáo hoạt động điều dưỡng - Bệnh viện Đa khoa Đống Đa"><title>Danh sách báo cáo | BV Đống Đa</title>
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/dashboard.css"><script src="../assets/nav.js" defer></script></head><body>
+<main id="dash"><header><small>BỆNH VIỆN ĐA KHOA ĐỐNG ĐA · PHÒNG ĐIỀU DƯỠNG</small><h1>Báo cáo điều dưỡng</h1><div>Các báo cáo, dashboard số liệu theo kỳ</div></header>
+<div class="db-list" id="list"></div>
+<p class="db-src">Số liệu tổng hợp, đã được phép công bố. Không công khai dữ liệu định danh người bệnh hoặc nhân viên.</p></main>
+<script src="./danh-sach.js"></script>
+<script>
+(function(){var L=window.DASHBOARD_LIST||[],e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+document.getElementById('list').innerHTML=L.length?L.map(function(d){return '<a class="db-card" href="'+e(d.href||('./'+d.id+'/'))+'"><b>'+e(d.title)+'</b>'+(d.period?'<div class="db-src">Kỳ báo cáo: '+e(d.period)+(d.updated?' · cập nhật '+e(d.updated):'')+'</div>':'')+(d.desc?'<div>'+e(d.desc)+'</div>':'')+'</a>'}).join(''):'<p>Chưa có báo cáo.</p>'})();
+</script></body></html>
