@@ -122,10 +122,13 @@ document.getElementById('liveExport').onclick=()=>liveExport(cid,since);
 // Nhập ADMIN_KEY trong hộp thoại bật lên; trên trang chỉ còn một nút "Xuất kết quả Excel"
 document.getElementById('liveKeyForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('liveKey').value.trim();if(!v){document.getElementById('liveKey').focus();return}localStorage.setItem('trainingAdminKey',v);document.getElementById('liveKey').value='';document.getElementById('liveKeyBox').close();liveExport(cid,since)};
 document.getElementById('liveKeyCancel').onclick=()=>{document.getElementById('liveKeyBox').close();document.getElementById('liveXMsg').textContent='Đã hủy xuất Excel.'};
-const status=document.getElementById('liveStatus');let seen=new Set(),first=true;
+const status=document.getElementById('liveStatus');let seen=new Set(),first=true,lastSig=null,lastChange=Date.now(),timer=0;
+// Cập nhật thích ứng: 5 giây khi đang có bài nộp; yên 1 phút → 15 giây; yên 5 phút → 30 giây
+const nextDelay=()=>{const q=Date.now()-lastChange;return q<60000?5000:q<300000?15000:30000};
 if(!getEndpoint()){status.innerHTML='<span class="live-dot off"></span>Chưa cấu hình Google Apps Script URL. Vào trang Quản lý kết quả để cấu hình.';return}
 function render(d){if(!d||!d.ok){status.innerHTML='<span class="live-dot off"></span>Không đọc được dữ liệu ('+esc(d&&d.error||'lỗi')+').';return}
-status.innerHTML='<span class="live-dot"></span>Tự cập nhật mỗi 5 giây · lần cuối '+new Date().toLocaleTimeString('vi-VN');
+const sig=d.count+'|'+(d.recent[0]?d.recent[0].t:'');if(sig!==lastSig){lastSig=sig;lastChange=Date.now()}
+status.innerHTML='<span class="live-dot"></span>Tự cập nhật mỗi '+(nextDelay()/1000)+' giây'+(nextDelay()>5000?' (chưa có bài mới – sẽ nhanh lại khi có người nộp)':'')+' · lần cuối '+new Date().toLocaleTimeString('vi-VN');
 document.getElementById('kCount').textContent=d.count;
 document.getElementById('kAvg').textContent=d.avg==null?'–':d.avg.toFixed(1).replace('.',',');
 document.getElementById('kPass').textContent=d.count?Math.round(d.pass/d.count*100)+'%':'–';
@@ -136,8 +139,9 @@ document.getElementById('qstats').innerHTML=qs.map(x=>'<div class="qrow" title="
 document.getElementById('feed').innerHTML=d.recent.length?d.recent.map(r=>{const k=r.t+r.n;const isNew=!first&&!seen.has(k);seen.add(k);return '<li class="'+(isNew?'new':'')+'"><span><b>'+esc(r.n)+'</b> <span class="muted">· '+esc(r.d)+'</span></span><b>'+r.s+'/10</b></li>'}).join(''):'<li class="muted">Chưa có bài nộp.</li>';
 document.getElementById('depts').innerHTML=d.depts.length?'<table><tbody>'+d.depts.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+x.n+' lượt</td><td><b>'+x.avg.toFixed(1).replace('.',',')+'</b></td></tr>').join('')+'</tbody></table>':'–';
 first=false}
-let busy=false;function poll(){if(busy||document.hidden)return;busy=true;jsonp({action:'live',course:cid,since},d=>{busy=false;render(d)},e=>{busy=false;status.innerHTML='<span class="live-dot off"></span>Mất kết nối, đang thử lại…'})}
-poll();setInterval(poll,5000);document.addEventListener('visibilitychange',poll)}
+let busy=false;const sched=()=>{clearTimeout(timer);timer=setTimeout(poll,nextDelay())};
+function poll(){if(busy)return;if(document.hidden){clearTimeout(timer);return}busy=true;jsonp({action:'live',course:cid,since},d=>{busy=false;render(d);sched()},e=>{busy=false;status.innerHTML='<span class="live-dot off"></span>Mất kết nối, đang thử lại…';sched()})}
+poll();document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}
 function crumb(label){return '<div class="crumb"><a href="./index.html">Đào tạo</a> / '+label+'</div>'}
 function quizzes(){app.innerHTML=crumb('Ngân hàng kiểm tra')+'<section><span class="tag">KIỂM TRA KIẾN THỨC</span><h2>Chọn chuyên đề để làm quiz</h2><p class="muted">'+courses.length+' chuyên đề (gồm '+CN.length+' chuyên đề Thư viện cập nhật), mỗi chuyên đề 10 câu hỏi trắc nghiệm, có chấm điểm và giải thích đáp án sau khi nộp bài.</p></section><div class="grid">'+courses.map((c,i)=>'<article class="card course"><span class="tag">'+(c.group==='cn'?'THƯ VIỆN CẬP NHẬT':'BÀI KIỂM TRA '+String(i+1).padStart(2,'0'))+'</span><h2>'+c.title+'</h2><p class="muted small">'+c.speaker+' · 10 câu hỏi</p><p>'+c.desc+'</p><div class="actions"><a class="btn" href="?page=quiz&id='+c.id+'">Bắt đầu quiz</a><a class="btn alt" href="'+lessonHref(c)+'">Ôn bài trước</a></div></article>').join('')+'</div><section><a class="btn alt" href="./index.html">Quay lại thư viện bài giảng</a></section>'}
 

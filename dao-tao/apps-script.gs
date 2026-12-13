@@ -80,6 +80,7 @@ function doPost(e){
     const sh = getSheet_();
     if (isDuplicate_(sh, row[1], dupKey_(row[2], row[4], row[5], answersRaw))) return out_({ ok: true, duplicate: true });
     sh.appendRow(row);
+    bumpLiveVersion_(); // dashboard thấy bài mới ngay, không phải chờ hết hạn cache
     return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -91,12 +92,32 @@ function doPost(e){
 function doGet(e){
   const p = (e && e.parameter) || {};
   const cb = p.callback || '';
-  if (p.action === 'live') return out_(live_(p.course || '', p.since || ''), cb);
+  if (p.action === 'live') return out_(liveCached_(p.course || '', p.since || ''), cb);
 
   const expected = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
   if (!expected || (p.key || '') !== expected) return out_({ ok: false, error: 'Unauthorized' }, cb);
   const rows = readRows_().map(r => { const x = Object.assign({}, r); delete x.answersRaw; return x; });
   return out_({ ok: true, results: rows }, cb);
+}
+
+// Bộ nhớ đệm cho dashboard: nhiều màn hình mở cùng lúc chỉ đọc bảng tính tối đa 1 lần / LIVE_CACHE_SEC giây.
+// Mỗi bài nộp mới đổi "phiên bản" nên dashboard vẫn thấy kết quả mới ngay lập tức.
+const LIVE_CACHE_SEC = 10;
+function bumpLiveVersion_(){
+  try { CacheService.getScriptCache().put('live-ver', String(Date.now()), 21600); } catch (_) {}
+}
+function liveCached_(courseId, since){
+  let cache = null;
+  try { cache = CacheService.getScriptCache(); } catch (_) {}
+  if (!cache) return live_(courseId, since);
+  const ver = cache.get('live-ver') || '0';
+  const raw = ver + '|' + courseId + '|' + since;
+  const key = 'live-' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, raw));
+  const hit = cache.get(key);
+  if (hit) { try { return JSON.parse(hit); } catch (_) {} }
+  const res = live_(courseId, since);
+  try { cache.put(key, JSON.stringify(res), LIVE_CACHE_SEC); } catch (_) {} // vượt 100 KB thì bỏ qua cache
+  return res;
 }
 
 // Thống kê công khai cho dashboard: không trả họ tên đầy đủ, mã nhân viên hay chi tiết từng người.
