@@ -4,8 +4,8 @@ Website báo cáo tương tác, tối ưu cho máy tính và điện thoại.
 
 ## Xuất bản GitHub Pages
 
-- Repository: https://github.com/thuyhuongtran889/dieu-duong-2026
-- Website dự kiến: https://thuyhuongtran889.github.io/dieu-duong-2026/
+- Repository: https://github.com/linh-k-lam/dieu-duong-2026
+- Website dự kiến: https://linh-k-lam.github.io/dieu-duong-2026/
 - Workflow tại `.github/workflows/deploy.yml` tự động triển khai khi có commit lên nhánh `main`.
 
 Nếu GitHub Pages chưa được bật: vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.

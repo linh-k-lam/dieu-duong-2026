@@ -11,7 +11,7 @@ Tài liệu này dành cho người được phân công cập nhật dashboard.
 
 ## 2. Cập nhật bằng AI (khuyến nghị)
 1. Mở ChatGPT hoặc công cụ AI có thể đọc tệp Word/Excel.
-2. Mở dự án/repository hiện tại: https://github.com/thuyhuongtran889/dieu-duong-2026
+2. Mở dự án/repository hiện tại: https://github.com/linh-k-lam/dieu-duong-2026
 3. Tải lên các tài liệu nguồn mới. Không tải tệp có thông tin định danh hoặc dữ liệu nội bộ chưa được phép công bố.
 4. Dán nội dung trong tệp [Mẫu yêu cầu cập nhật](./MAU_YEU_CAU_CAP_NHAT.md).
 5. Yêu cầu AI lập bảng đối chiếu số liệu và chỉ ra chênh lệch trước khi sửa website.
@@ -34,8 +34,8 @@ Dành cho người có quyền ghi vào repository.
 8. Mở tab **Actions**, chọn workflow **Deploy report to GitHub Pages**, chờ trạng thái hoàn tất.
 9. Khi workflow thành công, mở website và kiểm tra trên máy tính/điện thoại.
 
-Repository: https://github.com/thuyhuongtran889/dieu-duong-2026  
-Website: https://thuyhuongtran889.github.io/dieu-duong-2026/
+Repository: https://github.com/linh-k-lam/dieu-duong-2026  
+Website: https://linh-k-lam.github.io/dieu-duong-2026/
 
 Nếu GitHub Pages chưa được cấu hình, vào **Settings → Pages → Build and deployment → Source** và chọn **GitHub Actions**.
 

@@ -6,7 +6,7 @@ Sao chép nội dung dưới đây vào cuộc trò chuyện AI sau khi tải l�
 
 Bạn hãy sử dụng skill **Cập nhật báo cáo điều dưỡng** và cập nhật dashboard tại repository:
 
-https://github.com/thuyhuongtran889/dieu-duong-2026
+https://github.com/linh-k-lam/dieu-duong-2026
 
 **Kỳ báo cáo cần cập nhật:** [ghi rõ năm/quý/6 tháng/10 tháng/cả năm]
 

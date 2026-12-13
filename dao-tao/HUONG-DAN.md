@@ -1,7 +1,7 @@
 # Hướng dẫn bật đồng bộ kết quả trực tuyến
 
 ## 1. Website
-- Trang đào tạo: https://thuyhuongtran889.github.io/dieu-duong-2026/dao-tao/
+- Trang đào tạo: https://linh-k-lam.github.io/dieu-duong-2026/dao-tao/
 - Mỗi chủ đề có đường dẫn bài học dạng `?page=lesson&id=...` và kiểm tra dạng `?page=quiz&id=...`.
 - QR tạo từ đường dẫn kiểm tra của từng chủ đề; học viên quét, nhập họ tên và khoa/phòng rồi làm 10 câu.
 - Dashboard lớp học: `?page=live&id=...` – chiếu lên màn hình, tự cập nhật mỗi 5 giây khi có bài nộp; khi không có bài mới sẽ giãn ra 15 giây (sau 1 phút) rồi 30 giây (sau 5 phút), và nhanh lại ngay khi có người nộp. Apps Script lưu đệm kết quả 10 giây nên nhiều màn hình mở cùng lúc không làm chậm việc nộp bài. **Sau khi cập nhật `apps-script.gs`, dán lại mã vào Apps Script và triển khai phiên bản mới (Deploy → Manage deployments → Edit → New version).**
