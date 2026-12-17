@@ -8,11 +8,10 @@
     ['report','Báo cáo',''],
     ['lessons','Bài giảng','dao-tao/'],
     ['quiz','Làm quiz','dao-tao/?page=quizzes'],
-    ['live','Dashboard lớp','dao-tao/?page=live'],
     ['admin','Quản lý kết quả','dao-tao/?page=admin']
   ];
   var cur='report';
-  if(path.indexOf('dao-tao')===0)cur=(pg==='quizzes'||pg==='quiz')?'quiz':pg==='live'?'live':pg==='admin'?'admin':'lessons';
+  if(path.indexOf('dao-tao')===0)cur=(pg==='quizzes'||pg==='quiz')?'quiz':pg==='admin'?'admin':'lessons';
   else if(path.indexOf('bai-giang')===0)cur='lessons';
   var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var html='<div class="bv-top"><div class="bv-in"><span>BỆNH VIỆN ĐA KHOA ĐỐNG ĐA · PHÒNG ĐIỀU DƯỠNG</span><span class="bv-r"><a href="https://benhviendongda.vn/" target="_blank" rel="noopener">benhviendongda.vn ↗</a></span></div></div>'+
